@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eStamp Admin · Ecommerce Dashboard Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F9FAFB;
+      --sidebar: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F4F6;
+      --border: #E8EAEF;
+      --border-soft: #F1F2F6;
+      --ink: #111827;
+      --ink-2: #52525B;
+      --ink-3: #9CA3AF;
+      --violet: #5E48F6;
+      --violet-soft: #F3F1FF;
+      --violet-2: #7C69FF;
+      --violet-3: #A294FF;
+      --violet-4: #C7BEFF;
+      --violet-5: #E4DFFF;
+      --coral: #F43F5E;
+      --coral-soft: #FFF1F2;
+      --sky: #38BDF8;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --shadow-sm: 0 1px 4px rgba(17, 24, 39, 0.04);
+      --shadow-lg: 0 20px 44px rgba(17, 24, 39, 0.14);
+      --sidebar-w: 228px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --t-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F1016;
+      --sidebar: #161722;
+      --surface: #1A1B26;
+      --surface-soft: #232534;
+      --border: #2B2D3E;
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --ink: #F8FAFC;
+      --ink-2: #A1A6BC;
+      --ink-3: #6E738A;
+      --violet: #7B68FF;
+      --violet-soft: rgba(123, 104, 255, 0.16);
+      --coral: #FB7185;
+      --coral-soft: rgba(251, 113, 133, 0.16);
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.62);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "zero" 0;
+      -webkit-font-smoothing: antialiased;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "zero" 0;
+      color: inherit;
+    }
+
+    button { cursor: pointer; border: none; background: none; }
+
+    /* ---------------- Fixed Left Sidebar ---------------- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 60;
+      transition: transform 200ms ease, background 180ms ease;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 6px 18px;
+      text-align: left;
+    }
+
+    .brand-square {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--violet);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(94, 72, 246, 0.25);
+    }
+
+    .brand-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .brand-tag { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      padding: 8px 10px 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      height: 37px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: background var(--t-fast), color var(--t-fast);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: var(--violet-soft);
+      color: var(--violet);
+      font-weight: 700;
+    }
+
+    .count-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--violet);
+      color: #FFFFFF;
+    }
+
+    .count-pill.coral { background: var(--coral); }
+
+    .sidebar-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .user-foot {
+      margin-top: 10px;
+      padding: 10px 8px 2px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--violet-soft);
+      color: var(--violet);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-meta-name { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .user-meta-email { font-size: 10.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 144px; }
+
+    /* ---------------- Main Workspace & Sticky Topbar ---------------- */
+    .workspace {
+      margin-left: var(--sidebar-w);
+      padding: 16px 24px 48px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      padding: 2px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-tab {
+      height: 30px;
+      padding: 0 16px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: all var(--t-fast);
+    }
+
+    .seg-tab.active {
+      background: var(--surface);
+      color: var(--violet);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 230px;
+    }
+
+    .search-box {
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0 32px 0 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px var(--violet-soft);
+    }
+
+    .search-ico {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width: min(440px, 88vw);
+      max-height: 400px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: 8px;
+      z-index: 90;
+      display: none;
+    }
+
+    .search-dropdown.open { display: block; animation: dropIn 140ms ease; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sd-group {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      padding: 6px 8px 4px;
+    }
+
+    .sd-row {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sd-row:hover { background: var(--surface-soft); }
+    .sd-title { font-size: 12.5px; font-weight: 600; }
+    .sd-sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+
+    .btn-violet {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: var(--violet);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter var(--t-fast);
+      white-space: nowrap;
+    }
+
+    .btn-violet:hover { filter: brightness(1.08); }
+
+    .btn-outline {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-outline:hover { border-color: var(--violet); color: var(--violet); }
+
+    /* ---------------- Dashboard Cards & Grid ---------------- */
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 180ms ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .kpi-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .kpi-cell {
+      padding: 15px 18px;
+      border-right: 1px solid var(--border-soft);
+      text-align: left;
+      transition: background var(--t-fast);
+    }
+
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-cell:hover { background: var(--surface-soft); }
+
+    .kpi-lbl {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .kpi-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .delta-pos { font-size: 11.5px; font-weight: 700; color: var(--violet); }
+    .delta-neg { font-size: 11.5px; font-weight: 700; color: var(--coral); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .legend-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .leg-sq-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .leg-sq {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Installed Apps / Portal Users Card */
+    .compact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .compact-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .app-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--violet-soft);
+      color: var(--violet);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Horizontal Stepped Segmented Bar */
+    .channel-bar {
+      height: 28px;
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      margin: 8px 0 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .ch-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .ch-totals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ch-total-lbl { font-size: 11px; color: var(--ink-3); }
+    .ch-total-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
+
+    .star-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--violet);
+    }
+
+    /* Active Orders Compact 2-line List */
+    .mini-filter-tabs {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .mini-tab {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+    }
+
+    .mini-tab.active {
+      background: var(--violet);
+      color: #FFFFFF;
+    }
+
+    .invoice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .invoice-row:last-child { border-bottom: none; }
+
+    .btn-tiny {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .btn-tiny:hover { border-color: var(--violet); color: var(--violet); }
+    .btn-tiny.danger:hover { background: var(--coral); color: #FFFFFF; border-color: transparent; }
+
+    /* ---------------- Full Paginated Tables & Custom Dropdowns ---------------- */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 10px;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .b-violet { background: var(--violet-soft); color: var(--violet); }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-coral { background: var(--coral-soft); color: var(--coral); }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .page-info { font-size: 12px; color: var(--ink-2); }
+    .page-btns { display: flex; align-items: center; gap: 5px; }
+
+    .page-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .page-btn.active { background: var(--violet); color: #FFFFFF; border-color: transparent; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .custom-dd {
+      position: relative;
+      display: inline-block;
+      min-width: 170px;
+    }
+
+    .custom-dd.full { width: 100%; }
+
+    .custom-dd-trigger {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .custom-dd-menu {
+      position: absolute;
+      top: 41px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      padding: 5px;
+      z-index: 120;
+      display: none;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .custom-dd.open .custom-dd-menu { display: block; }
+
+    .custom-dd-opt {
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .custom-dd-opt:hover { background: var(--surface-soft); }
+    .custom-dd-opt.selected { background: var(--violet); color: #FFFFFF; font-weight: 700; }
+
+    /* ---------------- Modals & 6-Step Tracker ---------------- */
+    .settings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field-label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+
+    .input-ctrl {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .input-area {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      min-height: 88px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 150;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 710px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .modal-card.narrow { max-width: 470px; }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .steps-track {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      padding: 14px 6px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .step-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .step-node::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: calc(-50% + 16px);
+      right: calc(50% + 16px);
+      height: 2.5px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .step-node:first-child::before { display: none; }
+    .step-node.done::before, .step-node.current::before { background: var(--violet); }
+
+    .step-num {
+      position: relative;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .step-node.done .step-num { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .step-node.current .step-num { background: var(--violet); border-color: var(--violet); color: #FFFFFF; }
+    .step-lbl { font-size: 10.5px; font-weight: 600; color: var(--ink-2); line-height: 1.25; }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: dropIn 150ms ease;
+    }
+
+    @media (max-width: 1180px) {
+      .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.mobile-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+      .workspace { margin-left: 0; padding: 14px 16px 40px; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 680px) {
+      .kpi-strip, .grid-3, .settings-grid, .detail-grid { grid-template-columns: 1fr; }
+      .search-wrap { width: 100%; }
+      .steps-track { grid-template-columns: repeat(3, 1fr); row-gap: 12px; }
+      .step-node::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Left Sidebar -->
+  <aside class="sidebar" id="sidebarNav" aria-label="Main Menu">
+    <div>
+      <button class="brand-row" onclick="switchView('dashboard')">
+        <span class="brand-square">eS</span>
+        <span>
+          <div class="brand-name">eStamp Admin</div>
+          <div class="brand-tag">Commercial Suite</div>
+        </span>
+      </button>
+
+      <div class="nav-scroll">
+        <div class="nav-group-lbl">Main Menu</div>
+        <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-view="orders" onclick="switchView('orders')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <span>All Orders</span>
+          </span>
+          <span class="count-pill" id="badge-orders">5</span>
+        </button>
+
+        <button class="nav-item" data-view="incomplete" onclick="switchView('incomplete')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Incomplete Pay</span>
+          </span>
+          <span class="count-pill coral" id="badge-incomplete">2</span>
+        </button>
+
+        <button class="nav-item" data-view="users" onclick="switchView('users')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Active Users</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-view="rates" onclick="switchView('rates')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Duty &amp; Rates</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-view="invoices" onclick="switchView('invoices')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2Z"/></svg>
+            <span>e-Invoices</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-view="logs" onclick="switchView('logs')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Activity Log</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-bottom">
+        <div class="nav-group-lbl">More</div>
+        <button class="nav-item" onclick="openCustomerPortal()">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Customer Portal</span>
+          </span>
+        </button>
+
+        <button class="nav-item" onclick="toggleTheme()">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span id="sidebarThemeLbl">Dark Mode</span>
+          </span>
+        </button>
+
+        <button class="nav-item" data-view="settings" onclick="switchView('settings')">
+          <span class="nav-left">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>Settings</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="user-foot">
+        <div class="user-avatar" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.4 4.4-5 8-5s6.4 1.6 8 5"/></svg>
+        </div>
+        <div style="min-width:0;">
+          <div class="user-meta-name" id="sidebarAdminName">Ruzaini</div>
+          <div class="user-meta-email">ruzaini@distroempire.my</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Sticky Top Control Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" onclick="document.getElementById('sidebarNav').classList.toggle('mobile-open')" aria-label="Toggle Menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <div class="seg-tabs">
+          <button class="seg-tab active" data-seg="dashboard" onclick="switchView('dashboard')">Dashboard</button>
+          <button class="seg-tab" data-seg="logs" onclick="switchView('logs')">Activity Feed</button>
+          <button class="seg-tab" data-seg="incomplete" onclick="switchView('incomplete')">Unpaid Queue</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-wrap" id="globalSearchWrap">
+          <input type="text" id="globalSearchInput" class="search-box" placeholder="Search orders, users, invoices..." autocomplete="off" />
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="search-dropdown" id="globalSearchDropdown"></div>
+        </div>
+        <div class="custom-dd" id="topDateDd"></div>
+        <button class="btn-violet" onclick="openSimulateModal()">+ Simulate Order</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view-section active">
+      <!-- Row 1: Unified 5-Metric KPI Bar -->
+      <div class="kpi-strip">
+        <button class="kpi-cell" onclick="switchView('invoices')">
+          <div class="kpi-lbl">Paid Revenue</div>
+          <div class="kpi-val-row">
+            <span class="kpi-num" id="kpiPaidRev">RM 140.00</span>
+            <span class="delta-pos">+15%</span>
+          </div>
+        </button>
+
+        <button class="kpi-cell" onclick="switchView('orders')">
+          <div class="kpi-lbl">Total Orders</div>
+          <div class="kpi-val-row">
+            <span class="kpi-num" id="kpiTotalOrders">5</span>
+            <span class="delta-pos">+20%</span>
+          </div>
+        </button>
+
+        <button class="kpi-cell" onclick="switchView('incomplete')">
+          <div class="kpi-lbl">Unpaid &amp; Held</div>
+          <div class="kpi-val-row">
+            <span class="kpi-num" id="kpiUnpaidHeld">2</span>
+            <span class="delta-neg">-25%</span>
+          </div>
+        </button>
+
+        <button class="kpi-cell" onclick="switchView('users')">
+          <div class="kpi-lbl">Active Users</div>
+          <div class="kpi-val-row">
+            <span class="kpi-num" id="kpiActiveUsers">4</span>
+            <span class="delta-pos">+5%</span>
+          </div>
+        </button>
+
+        <button class="kpi-cell" onclick="switchView('rates')">
+          <div class="kpi-lbl">Service Fee</div>
+          <div class="kpi-val-row">
+            <span class="kpi-num" id="kpiServiceFee">RM 20.00</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Row 2: 3-Column Time-Series Charts -->
+      <div class="grid-3">
+        <!-- Card 1: Dual Line -->
+        <div class="card">
+          <div class="card-head"><span class="card-title">Revenue &amp; Duty</span></div>
+          <div class="legend-inline">
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--violet);"></span> Paid Revenue</span>
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--coral);"></span> Stamp Duty</span>
+          </div>
+          <svg viewBox="0 0 300 135" style="width:100%;height:130px;display:block;">
+            <line x1="28" y1="16" x2="290" y2="16" stroke="var(--border-soft)"/>
+            <line x1="28" y1="52" x2="290" y2="52" stroke="var(--border-soft)"/>
+            <line x1="28" y1="88" x2="290" y2="88" stroke="var(--border-soft)"/>
+            <line x1="28" y1="115" x2="290" y2="115" stroke="var(--border)"/>
+            <text x="2" y="20" fill="var(--ink-3)" font-size="9">200</text>
+            <text x="2" y="56" fill="var(--ink-3)" font-size="9">140</text>
+            <text x="6" y="92" fill="var(--ink-3)" font-size="9">80</text>
+            <text x="12" y="118" fill="var(--ink-3)" font-size="9">0</text>
+            <polyline fill="none" stroke="var(--coral)" stroke-width="2" points="32,102 88,92 144,68 202,42 254,58 286,74"/>
+            <polyline fill="none" stroke="var(--violet)" stroke-width="2.2" points="32,96 88,82 144,48 202,52 254,32 286,18"/>
+            <text x="30" y="130" fill="var(--ink-3)" font-size="9">Nov 1</text>
+            <text x="140" y="130" fill="var(--ink-3)" font-size="9">Nov 15</text>
+            <text x="255" y="130" fill="var(--ink-3)" font-size="9">Nov 27</text>
+          </svg>
+        </div>
+
+        <!-- Card 2: Total Paid Profit (Purple Gradient Fill) -->
+        <div class="card">
+          <div class="card-head"><span class="card-title">Total Paid Profit</span></div>
+          <div class="legend-inline">
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--violet);"></span> Verified Profit</span>
+          </div>
+          <svg viewBox="0 0 300 135" style="width:100%;height:130px;display:block;">
+            <defs>
+              <linearGradient id="gradViolet" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5E48F6" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#5E48F6" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <line x1="28" y1="16" x2="290" y2="16" stroke="var(--border-soft)"/>
+            <line x1="28" y1="52" x2="290" y2="52" stroke="var(--border-soft)"/>
+            <line x1="28" y1="88" x2="290" y2="88" stroke="var(--border-soft)"/>
+            <line x1="28" y1="115" x2="290" y2="115" stroke="var(--border)"/>
+            <polygon fill="url(#gradViolet)" points="32,115 32,86 88,72 144,58 202,76 254,44 286,22 286,115"/>
+            <polyline fill="none" stroke="var(--violet)" stroke-width="2.2" points="32,86 88,72 144,58 202,76 254,44 286,22"/>
+            <text x="30" y="130" fill="var(--ink-3)" font-size="9">Nov 1</text>
+            <text x="140" y="130" fill="var(--ink-3)" font-size="9">Nov 15</text>
+            <text x="255" y="130" fill="var(--ink-3)" font-size="9">Nov 27</text>
+          </svg>
+        </div>
+
+        <!-- Card 3: Unpaid & Pending Volume (Coral Gradient Fill) -->
+        <div class="card">
+          <div class="card-head"><span class="card-title">Unpaid &amp; Pending Volume</span></div>
+          <div class="legend-inline">
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--coral);"></span> Unpaid Queue</span>
+          </div>
+          <svg viewBox="0 0 300 135" style="width:100%;height:130px;display:block;">
+            <defs>
+              <linearGradient id="gradCoral" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <line x1="28" y1="16" x2="290" y2="16" stroke="var(--border-soft)"/>
+            <line x1="28" y1="52" x2="290" y2="52" stroke="var(--border-soft)"/>
+            <line x1="28" y1="88" x2="290" y2="88" stroke="var(--border-soft)"/>
+            <line x1="28" y1="115" x2="290" y2="115" stroke="var(--border)"/>
+            <polygon fill="url(#gradCoral)" points="32,115 32,58 88,54 144,72 202,80 254,88 286,96 286,115"/>
+            <polyline fill="none" stroke="var(--coral)" stroke-width="2.2" points="32,58 88,54 144,72 202,80 254,88 286,96"/>
+            <text x="30" y="130" fill="var(--ink-3)" font-size="9">Nov 1</text>
+            <text x="140" y="130" fill="var(--ink-3)" font-size="9">Nov 15</text>
+            <text x="255" y="130" fill="var(--ink-3)" font-size="9">Nov 27</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Row 3: 3-Column Operational & Channel Cards -->
+      <div class="grid-3">
+        <!-- Card 1: Active Portal Users (Installed Apps layout) -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Active Portal Users</span>
+            <button class="btn-outline" onclick="switchView('users')">+ View All</button>
+          </div>
+          <div class="compact-list" id="dashUsersCompact"></div>
+        </div>
+
+        <!-- Card 2: Document Channel Summary -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Document Channel Summary</span>
+            <span style="font-size:11px;color:var(--ink-3);">Orders Per Type</span>
+          </div>
+          <div class="channel-bar">
+            <div class="ch-seg" style="width:36%;background:var(--violet);">Tenancy</div>
+            <div class="ch-seg" style="width:24%;background:var(--violet-2);">Service</div>
+            <div class="ch-seg" style="width:18%;background:var(--violet-3);">Loan</div>
+            <div class="ch-seg" style="width:12%;background:var(--violet-4);color:#111827;">NDA</div>
+            <div class="ch-seg" style="width:10%;background:var(--violet-5);color:#111827;">Gen</div>
+          </div>
+          <div class="ch-totals">
+            <div>
+              <div class="ch-total-lbl">All Revenue</div>
+              <div class="ch-total-val" id="chRevVal">RM 140</div>
+            </div>
+            <div>
+              <div class="ch-total-lbl">Paid Orders</div>
+              <div class="ch-total-val" id="chPaidVal">3</div>
+            </div>
+            <div>
+              <div class="ch-total-lbl">All Orders</div>
+              <div class="ch-total-val" id="chOrdersVal">5</div>
+            </div>
+          </div>
+          <button class="btn-outline" style="align-self:flex-start;" onclick="switchView('rates')">+ Duty &amp; Rates</button>
+        </div>
+
+        <!-- Card 3: Pipeline Health (Marketplace Status layout) -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Pipeline Health</span>
+            <button class="btn-outline" onclick="runAutoCancelRule()">+ Run Auto-Cancel</button>
+          </div>
+          <div class="compact-list" id="pipelineHealthList"></div>
+        </div>
+      </div>
+
+      <!-- Row 4: 3-Column Orders & Infographics -->
+      <div class="grid-3">
+        <!-- Card 1: Active Orders (Latest 4) -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Active Orders</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div class="mini-filter-tabs" id="dashFilterTabs">
+                <button class="mini-tab active" onclick="setDashFilter('all')">All</button>
+                <button class="mini-tab" onclick="setDashFilter('paid')">Paid</button>
+                <button class="mini-tab" onclick="setDashFilter('unpaid')">Unpaid</button>
+              </div>
+              <button class="btn-outline" style="height:24px;padding:0 8px;" onclick="switchView('orders')">See All</button>
+            </div>
+          </div>
+          <div class="compact-list" id="dashOrdersCompact"></div>
+        </div>
+
+        <!-- Card 2: Paid vs Unpaid Step Chart -->
+        <div class="card">
+          <div class="card-head"><span class="card-title">Paid vs Unpaid Trend</span></div>
+          <div class="legend-inline">
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--violet);"></span> Paid</span>
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--coral);"></span> Unpaid</span>
+          </div>
+          <svg viewBox="0 0 300 135" style="width:100%;height:130px;display:block;">
+            <line x1="28" y1="20" x2="290" y2="20" stroke="var(--border-soft)"/>
+            <line x1="28" y1="54" x2="290" y2="54" stroke="var(--border-soft)"/>
+            <line x1="28" y1="88" x2="290" y2="88" stroke="var(--border-soft)"/>
+            <line x1="28" y1="115" x2="290" y2="115" stroke="var(--border)"/>
+            <polyline fill="none" stroke="var(--violet)" stroke-width="2.1" points="32,90 76,90 76,68 128,68 128,74 182,74 182,42 238,42 238,32 288,32"/>
+            <polyline fill="none" stroke="var(--coral)" stroke-width="2.1" points="32,54 76,54 76,38 128,38 128,60 182,60 182,84 238,84 238,94 288,94"/>
+            <text x="32" y="130" fill="var(--ink-3)" font-size="9">W1</text>
+            <text x="102" y="130" fill="var(--ink-3)" font-size="9">W2</text>
+            <text x="172" y="130" fill="var(--ink-3)" font-size="9">W4</text>
+            <text x="260" y="130" fill="var(--ink-3)" font-size="9">W6</text>
+          </svg>
+        </div>
+
+        <!-- Card 3: 180° Semi-Donut Chart -->
+        <div class="card">
+          <div class="card-head"><span class="card-title">Order Mix Semi-Donut</span></div>
+          <div style="display:flex;justify-content:center;padding:4px 0 6px;">
+            <svg width="210" height="114" viewBox="0 0 220 120">
+              <path d="M25 105 A85 85 0 0 1 56 40 L76 62 A52 52 0 0 0 58 105 Z" fill="var(--violet)"/>
+              <path d="M56 40 A85 85 0 0 1 110 20 L110 53 A52 52 0 0 0 76 62 Z" fill="var(--violet-2)"/>
+              <path d="M110 20 A85 85 0 0 1 164 40 L144 62 A52 52 0 0 0 110 53 Z" fill="var(--violet-3)"/>
+              <path d="M164 40 A85 85 0 0 1 188 72 L156 85 A52 52 0 0 0 144 62 Z" fill="var(--violet-4)"/>
+              <path d="M188 72 A85 85 0 0 1 195 105 L162 105 A52 52 0 0 0 156 85 Z" fill="var(--violet-5)"/>
+              <text x="110" y="96" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="800" id="semiDonutTotal">5 Orders</text>
+            </svg>
+          </div>
+          <div class="legend-inline" style="justify-content:center;flex-wrap:wrap;gap:10px;margin:4px 0 0;">
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--violet);"></span> New</span>
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--violet-2);"></span> LHDN</span>
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--violet-3);"></span> Done</span>
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--violet-4);"></span> Unpaid</span>
+            <span class="leg-sq-row"><span class="leg-sq" style="background:var(--violet-5);"></span> Closed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ALL ORDERS -->
+    <section id="view-orders" class="view-section">
+      <div class="table-card">
+        <div class="card-head" style="margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">All Stamping Orders</h2>
+            <p style="font-size:12px;color:var(--ink-2);margin-top:2px;">Showing 4 records per page.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="custom-dd" id="ordersFilterDd"></div>
+            <button class="btn-violet" onclick="openSimulateModal()">+ Simulate Order</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Document</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="ordersPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: INCOMPLETE PAY -->
+    <section id="view-incomplete" class="view-section">
+      <div class="table-card">
+        <div class="card-head" style="margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">Incomplete Payment &amp; 24h Cutoff Queue</h2>
+            <p style="font-size:12px;color:var(--ink-2);margin-top:2px;">1st-time unpaid orders auto-cancel after 24h; repeat customers remain Protected (Kept Open).</p>
+          </div>
+          <button class="btn-violet" onclick="runAutoCancelRule()">Run Auto-Cancel Rule</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Document</th>
+                <th>Rule Protection</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="incompleteTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="incompletePagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ACTIVE USERS -->
+    <section id="view-users" class="view-section">
+      <div class="table-card">
+        <div class="card-head" style="margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">Active Portal Users</h2>
+            <p style="font-size:12px;color:var(--ink-2);margin-top:2px;">Auto-created after 1st paid order.</p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Orders</th>
+                <th>Origin</th>
+                <th>Account Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="usersPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: DUTY & RATES -->
+    <section id="view-rates" class="view-section">
+      <div class="table-card">
+        <div class="card-head" style="margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">Duty &amp; Service Fee Rates</h2>
+            <p style="font-size:12px;color:var(--ink-2);margin-top:2px;">First Schedule Stamp Act 1949 brackets plus RM 20.00 portal processing fee.</p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Document Category</th>
+                <th>Stamp Duty</th>
+                <th>Service Fee</th>
+                <th>Total Charged</th>
+                <th>Bracket Rule</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ratesTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="ratesPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: E-INVOICES -->
+    <section id="view-invoices" class="view-section">
+      <div class="table-card">
+        <div class="card-head" style="margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">e-Invoices &amp; Adjudication Receipts</h2>
+            <p style="font-size:12px;color:var(--ink-2);margin-top:2px;">Verified LHDN adjudication numbers &amp; customer invoice downloads.</p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice No</th>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Adjudication Ref</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="invoicesTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="invoicesPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: ACTIVITY LOG -->
+    <section id="view-logs" class="view-section">
+      <div class="table-card">
+        <div class="card-head" style="margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">Audit Activity Log</h2>
+            <p style="font-size:12px;color:var(--ink-2);margin-top:2px;">Full chronological ledger of order, payment, and user actions.</p>
+          </div>
+        </div>
+        <div id="fullLogsList"></div>
+        <div class="pagination-bar" id="logsPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: SETTINGS -->
+    <section id="view-settings" class="view-section">
+      <div class="settings-grid">
+        <div class="card">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">Billing &amp; Unpaid Cutoff</h3>
+          <div class="field-group">
+            <label class="field-label">Service Fee (RM)</label>
+            <input type="text" id="settingServiceFee" class="input-ctrl" value="20.00" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">1st-Time Unpaid Auto-Cancel Window</label>
+            <div class="custom-dd full" id="autoCancelHoursDd"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Duty Schedule Engine</label>
+            <div class="custom-dd full" id="dutyModeDd"></div>
+          </div>
+          <button class="btn-violet" style="align-self:flex-start;" onclick="saveSettings()">Save Settings</button>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">Admin &amp; Theme</h3>
+          <div class="field-group">
+            <label class="field-label">Display Name</label>
+            <input type="text" id="settingAdminName" class="input-ctrl" value="Ruzaini" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Appearance Mode</label>
+            <button type="button" class="btn-outline" style="height:36px;align-self:flex-start;" onclick="toggleTheme()">Toggle Light / Dark Mode</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order Details Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge b-violet" id="modalOrderBadge">#895</span>
+          <h3 style="font-size:18px;font-weight:800;margin-top:6px;" id="modalOrderTitle">Tenancy Agreement</h3>
+          <p style="font-size:12px;color:var(--ink-2);margin-top:2px;" id="modalOrderSub">Customer details</p>
+        </div>
+        <button class="modal-close" onclick="closeOrderModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="seg-tabs" style="align-self:flex-start;">
+        <button class="seg-tab active" data-tab="progress" onclick="switchModalTab('progress')">Progress &amp; Details</button>
+        <button class="seg-tab" data-tab="document" onclick="switchModalTab('document')">Document &amp; Stamp</button>
+        <button class="seg-tab" data-tab="note" onclick="switchModalTab('note')">Internal Note</button>
+      </div>
+
+      <div id="tab-progress">
+        <div class="steps-track" id="modalStepsTrack"></div>
+        <div class="detail-grid" style="margin-top:14px;">
+          <div class="field-group">
+            <label class="field-label">Workflow Status</label>
+            <div class="custom-dd full" id="modalStatusDd"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">LHDN Adjudication Ref</label>
+            <input type="text" id="modalAdjInput" class="input-ctrl" />
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-document" style="display:none;">
+        <div class="card" style="background:var(--surface-soft);box-shadow:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;" id="docPreviewName">document.pdf</div>
+              <div style="font-size:12px;color:var(--ink-2);margin-top:2px;" id="docBreakdownText">Stamp Duty + RM 20.00</div>
+            </div>
+            <button class="btn-violet" onclick="showToast('Mock Stamp Certificate PDF generated.')">Download Stamp Cert</button>
+          </div>
+          <p style="font-size:12px;color:var(--ink-2);line-height:1.5;margin-top:10px;">Verified under First Schedule Stamp Act 1949. Ensure names and NRIC/SSM details match before certificate release.</p>
+        </div>
+      </div>
+
+      <div id="tab-note" style="display:none;">
+        <div class="field-group">
+          <label class="field-label">Internal Remarks / Missing Document Reason</label>
+          <textarea id="modalNoteInput" class="input-area" placeholder="Add verification remarks..."></textarea>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-outline" id="modalMarkPaidBtn" onclick="modalMarkPaid()">Mark Paid</button>
+          <button class="btn-outline" onclick="modalFlagIncomplete()">Incomplete Doc</button>
+          <button class="btn-outline" style="color:var(--coral);" onclick="modalDeleteOrder()">Delete</button>
+        </div>
+        <button class="btn-violet" onclick="saveOrderModal()">Update &amp; Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulate New Order Modal -->
+  <div class="modal-backdrop" id="simModal">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:17px;font-weight:800;">Simulate Customer Order</h3>
+          <p style="font-size:12px;color:var(--ink-2);margin-top:2px;">Verify 1st-paid auto account &amp; 24h auto-cancel rules.</p>
+        </div>
+        <button class="modal-close" onclick="closeSimulateModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Customer Name</label>
+        <input type="text" id="simName" class="input-ctrl" value="Hana Sofea" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Customer Email</label>
+        <input type="email" id="simEmail" class="input-ctrl" value="hana.sofea@gmail.com" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Document Type</label>
+        <div class="custom-dd full" id="simDocDd"></div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="field-group">
+          <label class="field-label">Payment State</label>
+          <div class="custom-dd full" id="simPayDd"></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Customer History</label>
+          <div class="custom-dd full" id="simRepeatDd"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px;">
+        <button class="btn-outline" style="height:36px;" onclick="closeSimulateModal()">Cancel</button>
+        <button class="btn-violet" onclick="submitSimulatedOrder()">Create Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+    const PAGE_SIZE = 4;
+
+    const STATUS_STEPS = [
+      'Order Created',
+      'Payment Verified',
+      'Doc Reviewed',
+      'Sent to LHDN',
+      'Completed',
+      'Incomplete Document'
+    ];
+
+    const ALL_STATUSES = [
+      'New',
+      'Sent to LHDN',
+      'Completed',
+      'Awaiting Payment',
+      'Incomplete Document',
+      'Auto-Cancelled'
+    ];
+
+    const state = {
+      theme: localStorage.getItem('estamp_ecommerce_theme') || 'light',
+      view: 'dashboard',
+      datePeriod: 'Last Month: Nov 2026',
+      dashFilter: 'all',
+      ordersFilter: 'all',
+      pages: { orders: 1, incomplete: 1, users: 1, rates: 1, invoices: 1, logs: 1 },
+      selectedOrderId: null,
+      modalTab: 'progress',
+      modalStatusValue: 'New',
+      simDocValue: 'Tenancy Agreement (RM 80.00)',
+      simPayValue: 'paid',
+      simRepeatValue: 'first',
+      settings: {
+        serviceFee: '20.00',
+        autoCancelHours: '24 Hours (1st-time unpaid)',
+        dutyMode: 'First Schedule Stamp Act 1949',
+        adminName: 'Ruzaini'
+      },
+      orders: [
+        { id: 895, customer: 'naqibimannn', email: 'naqibimannn@gmail.com', doc: 'Tenancy Agreement', duty: 60, fee: 20, total: 80, paid: true, repeat: true, status: 'New', adjNo: 'Pending LHDN', file: 'tenancy_bangsar.pdf', note: 'Repeat customer verified.' },
+        { id: 894, customer: 'Siti Nurhaliza', email: 'siti.nur@company.my', doc: 'Service Agreement', duty: 10, fee: 20, total: 30, paid: true, repeat: false, status: 'Sent to LHDN', adjNo: 'LHDN-2026-894110', file: 'service_retainer.pdf', note: 'Submitted to LHDN STAMPS portal.' },
+        { id: 893, customer: 'naqibimannn', email: 'naqibimannn@gmail.com', doc: 'NDA Agreement', duty: 10, fee: 20, total: 30, paid: false, repeat: true, status: 'Awaiting Payment', adjNo: 'Not Issued', file: 'nda_vendor.pdf', note: '2nd unpaid order kept open.' },
+        { id: 892, customer: 'Farid Kamil', email: 'farid.k@gmail.com', doc: 'Loan Agreement', duty: 35, fee: 20, total: 55, paid: false, repeat: false, status: 'Auto-Cancelled', adjNo: 'Cancelled', file: 'loan_personal.pdf', note: 'Auto-cancelled under 24h 1st-time unpaid rule.' },
+        { id: 891, customer: 'Amira Othman', email: 'amira.o@studio.my', doc: 'General Agreement', duty: 10, fee: 20, total: 30, paid: true, repeat: false, status: 'Completed', adjNo: 'LHDN-2026-891004', file: 'general_supply.pdf', note: 'Stamp certificate issued.' }
+      ],
+      users: [
+        { id: 1, name: 'naqibimannn', email: 'naqibimannn@gmail.com', ordersCount: 2, origin: '1st Paid Auto-Created', active: true, tempPass: 'EST-8950' },
+        { id: 2, name: 'Siti Nurhaliza', email: 'siti.nur@company.my', ordersCount: 1, origin: '1st Paid Auto-Created', active: true, tempPass: 'EST-8942' },
+        { id: 3, name: 'Amira Othman', email: 'amira.o@studio.my', ordersCount: 1, origin: '1st Paid Auto-Created', active: true, tempPass: 'EST-8918' },
+        { id: 4, name: 'Daniel Hakim', email: 'daniel.h@ventures.my', ordersCount: 3, origin: 'Verified Portal User', active: true, tempPass: 'EST-7721' },
+        { id: 5, name: 'Nurul Izzah', email: 'nurul.izzah@legal.my', ordersCount: 2, origin: 'Verified Portal User', active: false, tempPass: 'Reset Pending' }
+      ],
+      rates: [
+        { id: 'R1', doc: 'Tenancy Agreement', duty: 60, fee: 20, mode: 'RM 1–RM 4 per RM 250 annual rent' },
+        { id: 'R2', doc: 'Service Agreement', duty: 10, fee: 20, mode: 'Fixed First Schedule RM 10' },
+        { id: 'R3', doc: 'NDA Agreement', duty: 10, fee: 20, mode: 'Fixed First Schedule RM 10' },
+        { id: 'R4', doc: 'Loan Agreement', duty: 35, fee: 20, mode: '0.5% Ad Valorem bracket' },
+        { id: 'R5', doc: 'General Agreement', duty: 10, fee: 20, mode: 'Fixed First Schedule RM 10' },
+        { id: 'R6', doc: 'Employment Contract', duty: 10, fee: 20, mode: 'Fixed First Schedule RM 10' }
+      ],
+      logs: [
+        { id: 'L1', actor: 'Ruzaini', time: '09:42 am', text: 'Reviewed Order #895 (Tenancy Agreement, RM 80.00) from naqibimannn.' },
+        { id: 'L2', actor: 'System', time: '09:30 am', text: 'Order #894 submitted to LHDN STAMPS under Ref LHDN-2026-894110.' },
+        { id: 'L3', actor: 'Rule Engine', time: '08:55 am', text: 'Order #893 protected & kept open for existing account naqibimannn.' },
+        { id: 'L4', actor: 'Rule Engine', time: '08:12 am', text: 'Order #892 auto-cancelled after 24h window (1st-time unpaid order).' },
+        { id: 'L5', actor: 'Ruzaini', time: 'Yesterday', text: 'Issued Stamp Certificate LHDN-2026-891004 for Amira Othman.' }
+      ],
+      pipelineHealth: [
+        { name: 'LHDN STAMPS', count: '216 Syncs', rating: '5.0', stars: 5 },
+        { name: 'FPX Gateway', count: '148 Paid', rating: '5.0', stars: 5 },
+        { name: 'Auto-Account', count: '69 Users', rating: '4.8', stars: 4 },
+        { name: '24h Auto-Cancel', count: '18 Rules', rating: '4.5', stars: 4 }
+      ]
+    };
+
+    /* ---------------- Theme & Helpers ---------------- */
+    function applyTheme(mode) {
+      state.theme = mode;
+      document.documentElement.setAttribute('data-theme', mode);
+      localStorage.setItem('estamp_ecommerce_theme', mode);
+      document.getElementById('sidebarThemeLbl').textContent = mode === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      showToast(state.theme === 'dark' ? 'Dark theme enabled' : 'Light theme enabled');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function showToast(msg) {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'toast-pill';
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function logActivity(actor, text) {
+      const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }).toLowerCase();
+      state.logs.unshift({ id: 'L' + Date.now(), actor, time, text });
+    }
+
+    function badgeClass(status) {
+      if (status === 'New' || status === 'Sent to LHDN') return 'b-violet';
+      if (status === 'Completed') return 'b-green';
+      if (status === 'Awaiting Payment') return 'b-amber';
+      return 'b-coral';
+    }
+
+    function renderStarSvgRow(count) {
+      let out = '<span class="star-row">';
+      for (let i = 0; i < 5; i++) {
+        const fill = i < count ? 'currentColor' : 'none';
+        out += `<svg width="12" height="12" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      }
+      return out + '</span>';
+    }
+
+    /* ---------------- Custom Dropdowns ---------------- */
+    function renderCustomDropdown(containerId, options, selectedValue, onSelect) {
+      const host = document.getElementById(containerId);
+      if (!host) return;
+      const activeOpt = options.find(o => o.value === selectedValue) || options[0];
+      host.classList.add('custom-dd');
+      host.innerHTML = `
+        <button type="button" class="custom-dd-trigger">
+          <span>${escapeHtml(activeOpt.label)}</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="custom-dd-menu">
+          ${options.map(opt => `
+            <button type="button" class="custom-dd-opt ${opt.value === selectedValue ? 'selected' : ''}" data-val="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</button>
+          `).join('')}
+        </div>
+      `;
+
+      host.querySelector('.custom-dd-trigger').onclick = e => {
+        e.stopPropagation();
+        document.querySelectorAll('.custom-dd.open').forEach(dd => { if (dd !== host) dd.classList.remove('open'); });
+        host.classList.toggle('open');
+      };
+
+      host.querySelectorAll('.custom-dd-opt').forEach(btn => {
+        btn.onclick = e => {
+          e.stopPropagation();
+          host.classList.remove('open');
+          onSelect(btn.getAttribute('data-val'));
+        };
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.custom-dd.open').forEach(dd => dd.classList.remove('open'));
+      document.getElementById('globalSearchDropdown').classList.remove('open');
+    });
+
+    /* ---------------- Navigation & Pagination ---------------- */
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+      });
+
+      const segMap = { dashboard: 'dashboard', logs: 'logs', incomplete: 'incomplete' };
+      document.querySelectorAll('.seg-tab[data-seg]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-seg') === segMap[viewName]);
+      });
+
+      document.getElementById('sidebarNav').classList.remove('mobile-open');
+      renderAll();
+    }
+
+    function renderPagination(containerId, totalItems, currentPage, onPageChange) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+      const safePage = Math.min(Math.max(1, currentPage), totalPages);
+      const start = totalItems === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
+      const end = Math.min(totalItems, safePage * PAGE_SIZE);
+
+      let pageBtns = '';
+      for (let p = 1; p <= totalPages; p++) {
+        pageBtns += `<button class="page-btn ${p === safePage ? 'active' : ''}" data-p="${p}">${p}</button>`;
+      }
+
+      container.innerHTML = `
+        <div class="page-info">Showing ${start}&ndash;${end} of ${totalItems}</div>
+        <div class="page-btns">
+          <button class="page-btn" ${safePage <= 1 ? 'disabled' : ''} data-p="${safePage - 1}">Prev</button>
+          ${pageBtns}
+          <button class="page-btn" ${safePage >= totalPages ? 'disabled' : ''} data-p="${safePage + 1}">Next</button>
+        </div>
+      `;
+
+      container.querySelectorAll('.page-btn[data-p]').forEach(btn => {
+        btn.onclick = () => {
+          const nextP = Number(btn.getAttribute('data-p'));
+          if (!btn.disabled && nextP >= 1 && nextP <= totalPages) onPageChange(nextP);
+        };
+      });
+    }
+
+    /* ---------------- Render Dashboard ---------------- */
+    function setDashFilter(f) {
+      state.dashFilter = f;
+      const map = { all: 0, paid: 1, unpaid: 2 };
+      document.querySelectorAll('#dashFilterTabs .mini-tab').forEach((b, i) => b.classList.toggle('active', i === map[f]));
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      renderCustomDropdown('topDateDd', [
+        { value: 'Last Month: Nov 2026', label: 'Last Month: Nov 2026' },
+        { value: 'This Week', label: 'This Week' },
+        { value: 'All Time', label: 'All Time' }
+      ], state.datePeriod, v => {
+        state.datePeriod = v;
+        renderDashboard();
+      });
+
+      const paidOrders = state.orders.filter(o => o.paid);
+      const paidRev = paidOrders.reduce((s, o) => s + o.total, 0);
+      const unpaidHeld = state.orders.filter(o => !o.paid || o.status === 'Incomplete Document').length;
+
+      document.getElementById('kpiPaidRev').textContent = `RM ${paidRev.toFixed(2)}`;
+      document.getElementById('kpiTotalOrders').textContent = state.orders.length;
+      document.getElementById('kpiUnpaidHeld').textContent = unpaidHeld;
+      document.getElementById('kpiActiveUsers').textContent = state.users.filter(u => u.active).length;
+      document.getElementById('kpiServiceFee').textContent = `RM ${state.settings.serviceFee}`;
+
+      document.getElementById('chRevVal').textContent = `RM ${Math.round(paidRev)}`;
+      document.getElementById('chPaidVal').textContent = paidOrders.length;
+      document.getElementById('chOrdersVal').textContent = state.orders.length;
+      document.getElementById('semiDonutTotal').textContent = `${state.orders.length} Orders`;
+
+      document.getElementById('badge-orders').textContent = state.orders.length;
+      document.getElementById('badge-incomplete').textContent = state.orders.filter(o => !o.paid).length;
+
+      // Active Portal Users card (top 4)
+      document.getElementById('dashUsersCompact').innerHTML = state.users.slice(0, 4).map(u => `
+        <div class="compact-row">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span class="app-icon-box">${escapeHtml(u.name.slice(0, 2).toUpperCase())}</span>
+            <div style="min-width:0;">
+              <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name)}</div>
+              <div style="font-size:11px;font-weight:600;color:${u.active ? 'var(--violet)' : 'var(--coral)'};">
+                Status: ${u.active ? 'Active' : 'Pending Reset'}
+              </div>
+            </div>
+          </div>
+          <button class="btn-tiny" onclick="resetTempPassword(${u.id})">Reset</button>
+        </div>
+      `).join('');
+
+      // Pipeline Health card
+      document.getElementById('pipelineHealthList').innerHTML = state.pipelineHealth.map(p => `
+        <div class="compact-row">
+          <div style="font-size:12.5px;font-weight:700;min-width:105px;">${escapeHtml(p.name)}</div>
+          <div style="font-size:11.5px;color:var(--ink-3);">${escapeHtml(p.count)}</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            ${renderStarSvgRow(p.stars)}
+            <strong style="font-size:11.5px;color:var(--violet);">${p.rating}</strong>
+          </div>
+        </div>
+      `).join('');
+
+      // Active Orders (Latest 4)
+      const filteredDash = state.orders.filter(o => {
+        if (state.dashFilter === 'paid') return o.paid;
+        if (state.dashFilter === 'unpaid') return !o.paid;
+        return true;
+      }).slice(0, 4);
+
+      document.getElementById('dashOrdersCompact').innerHTML = filteredDash.map(o => `
+        <div class="invoice-row">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${o.id} &middot; ${escapeHtml(o.doc)}</div>
+            <div style="font-size:11px;color:var(--ink-2);">${escapeHtml(o.customer)} &middot; ${escapeHtml(o.status)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <strong style="font-size:12px;">RM ${o.total.toFixed(2)}</strong>
+            <button class="btn-tiny" onclick="openOrderModal(${o.id})">Manage</button>
+            <button class="btn-tiny" onclick="flagOrderIncomplete(${o.id})">Incomplete</button>
+            <button class="btn-tiny danger" onclick="deleteOrder(${o.id})">Delete</button>
+          </div>
+        </div>
+      `).join('') || '<div style="text-align:center;padding:24px;color:var(--ink-3);font-size:12px;">No matching orders.</div>';
+    }
+
+    /* ---------------- Paginated Tables ---------------- */
+    function renderOrdersTable() {
+      renderCustomDropdown('ordersFilterDd', [
+        { value: 'all', label: 'Filter: All Statuses' },
+        { value: 'paid', label: 'Filter: Paid Only' },
+        { value: 'unpaid', label: 'Filter: Unpaid Only' },
+        { value: 'Incomplete Document', label: 'Filter: Incomplete Doc' }
+      ], state.ordersFilter, val => {
+        state.ordersFilter = val;
+        state.pages.orders = 1;
+        renderOrdersTable();
+      });
+
+      const list = state.orders.filter(o => {
+        if (state.ordersFilter === 'paid') return o.paid;
+        if (state.ordersFilter === 'unpaid') return !o.paid;
+        if (state.ordersFilter === 'Incomplete Document') return o.status === 'Incomplete Document';
+        return true;
+      });
+
+      const p = Math.min(state.pages.orders, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.orders = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('ordersTableBody').innerHTML = slice.map(o => `
+        <tr>
+          <td><strong>#${o.id}</strong></td>
+          <td>
+            <div style="font-weight:700;">${escapeHtml(o.customer)}</div>
+            <div style="font-size:11px;color:var(--ink-3);">${escapeHtml(o.email)}</div>
+          </td>
+          <td>${escapeHtml(o.doc)}</td>
+          <td><strong>RM ${o.total.toFixed(2)}</strong></td>
+          <td><span class="badge ${o.paid ? 'b-green' : 'b-amber'}">${o.paid ? 'Paid' : 'Unpaid'}</span></td>
+          <td><span class="badge ${badgeClass(o.status)}">${escapeHtml(o.status)}</span></td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-tiny" onclick="openOrderModal(${o.id})">Manage</button>
+              <button class="btn-tiny" onclick="flagOrderIncomplete(${o.id})">Incomplete Doc</button>
+              <button class="btn-tiny danger" onclick="deleteOrder(${o.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--ink-2);">No orders found.</td></tr>';
+
+      renderPagination('ordersPagination', list.length, p, np => {
+        state.pages.orders = np;
+        renderOrdersTable();
+      });
+    }
+
+    function renderIncompleteTable() {
+      const list = state.orders.filter(o => !o.paid || o.status === 'Auto-Cancelled');
+      const p = Math.min(state.pages.incomplete, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.incomplete = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('incompleteTableBody').innerHTML = slice.map(o => `
+        <tr>
+          <td><strong>#${o.id}</strong></td>
+          <td>${escapeHtml(o.customer)}</td>
+          <td>${escapeHtml(o.doc)} (RM ${o.total.toFixed(2)})</td>
+          <td><span class="badge ${o.repeat ? 'b-violet' : 'b-amber'}">${o.repeat ? 'Protected (Kept Open)' : '1st-Time (24h Auto-Cancel)'}</span></td>
+          <td><span class="badge ${badgeClass(o.status)}">${escapeHtml(o.status)}</span></td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-tiny" onclick="sendPaymentLink(${o.id})">Send Link</button>
+              ${o.status === 'Auto-Cancelled'
+                ? `<button class="btn-tiny" onclick="restoreOrder(${o.id})">Restore</button>`
+                : `<button class="btn-tiny" onclick="markOrderPaid(${o.id})">Mark Paid</button>`}
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--ink-2);">All incomplete items resolved.</td></tr>';
+
+      renderPagination('incompletePagination', list.length, p, np => {
+        state.pages.incomplete = np;
+        renderIncompleteTable();
+      });
+    }
+
+    function renderUsersTable() {
+      const list = state.users;
+      const p = Math.min(state.pages.users, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.users = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('usersTableBody').innerHTML = slice.map(u => `
+        <tr>
+          <td><strong>${escapeHtml(u.name)}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
+          <td>${u.ordersCount}</td>
+          <td>${escapeHtml(u.origin)}</td>
+          <td><span class="badge ${u.active ? 'b-green' : 'b-coral'}">${u.active ? 'Active (' + escapeHtml(u.tempPass) + ')' : 'Pending Reset'}</span></td>
+          <td><button class="btn-tiny" onclick="resetTempPassword(${u.id})">Reset Temp Password</button></td>
+        </tr>
+      `).join('');
+
+      renderPagination('usersPagination', list.length, p, np => {
+        state.pages.users = np;
+        renderUsersTable();
+      });
+    }
+
+    function renderRatesTable() {
+      const list = state.rates;
+      const p = Math.min(state.pages.rates, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.rates = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('ratesTableBody').innerHTML = slice.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.doc)}</strong></td>
+          <td>RM ${r.duty.toFixed(2)}</td>
+          <td>RM ${r.fee.toFixed(2)}</td>
+          <td><strong>RM ${(r.duty + r.fee).toFixed(2)}</strong></td>
+          <td style="color:var(--ink-2);">${escapeHtml(r.mode)}</td>
+          <td><button class="btn-tiny" onclick="showToast('${escapeHtml(r.doc)} rate verified.')">Verify Rate</button></td>
+        </tr>
+      `).join('');
+
+      renderPagination('ratesPagination', list.length, p, np => {
+        state.pages.rates = np;
+        renderRatesTable();
+      });
+    }
+
+    function renderInvoicesTable() {
+      const list = state.orders.filter(o => o.paid);
+      const p = Math.min(state.pages.invoices, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.invoices = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('invoicesTableBody').innerHTML = slice.map(o => `
+        <tr>
+          <td><strong>INV-2026-${o.id}</strong></td>
+          <td>#${o.id}</td>
+          <td>${escapeHtml(o.customer)}</td>
+          <td><span class="badge b-violet">${escapeHtml(o.adjNo)}</span></td>
+          <td><strong>RM ${o.total.toFixed(2)}</strong></td>
+          <td><button class="btn-tiny" onclick="showToast('Downloading e-Invoice INV-2026-${o.id}.pdf')">Download PDF</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--ink-2);">No paid invoices available.</td></tr>';
+
+      renderPagination('invoicesPagination', list.length, p, np => {
+        state.pages.invoices = np;
+        renderInvoicesTable();
+      });
+    }
+
+    function renderLogsView() {
+      const list = state.logs;
+      const p = Math.min(state.pages.logs, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.logs = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('fullLogsList').innerHTML = slice.map(l => `
+        <div class="invoice-row" style="padding:11px 0;">
+          <div>
+            <strong style="font-size:12.5px;">${escapeHtml(l.actor)}</strong>
+            <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${escapeHtml(l.text)}</div>
+          </div>
+          <span style="font-size:11px;color:var(--ink-3);white-space:nowrap;">${escapeHtml(l.time)}</span>
+        </div>
+      `).join('');
+
+      renderPagination('logsPagination', list.length, p, np => {
+        state.pages.logs = np;
+        renderLogsView();
+      });
+    }
+
+    function renderSettingsDropdowns() {
+      renderCustomDropdown('autoCancelHoursDd', [
+        { value: '24 Hours (1st-time unpaid)', label: '24 Hours (1st-time unpaid)' },
+        { value: '48 Hours (Extended grace)', label: '48 Hours (Extended grace)' },
+        { value: '12 Hours (Strict cutoff)', label: '12 Hours (Strict cutoff)' }
+      ], state.settings.autoCancelHours, v => {
+        state.settings.autoCancelHours = v;
+        renderSettingsDropdowns();
+      });
+
+      renderCustomDropdown('dutyModeDd', [
+        { value: 'First Schedule Stamp Act 1949', label: 'First Schedule Stamp Act 1949' },
+        { value: 'LHDN STAMPS Fixed Tier Mode', label: 'LHDN STAMPS Fixed Tier Mode' }
+      ], state.settings.dutyMode, v => {
+        state.settings.dutyMode = v;
+        renderSettingsDropdowns();
+      });
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderOrdersTable();
+      renderIncompleteTable();
+      renderUsersTable();
+      renderRatesTable();
+      renderInvoicesTable();
+      renderLogsView();
+      renderSettingsDropdowns();
+      document.getElementById('sidebarAdminName').textContent = state.settings.adminName;
+    }
+
+    /* ---------------- Business Rules & Actions ---------------- */
+    function runAutoCancelRule() {
+      let cancelledCount = 0;
+      let protectedCount = 0;
+      state.orders.forEach(o => {
+        if (!o.paid) {
+          if (!o.repeat && o.status !== 'Auto-Cancelled') {
+            o.status = 'Auto-Cancelled';
+            o.adjNo = 'Cancelled';
+            cancelledCount++;
+          } else if (o.repeat) {
+            protectedCount++;
+          }
+        }
+      });
+      logActivity('Rule Engine', `Auto-Cancel executed: ${cancelledCount} 1st-time unpaid cancelled; ${protectedCount} repeat orders kept open.`);
+      showToast(`Rule Complete: ${cancelledCount} cancelled, ${protectedCount} repeat kept open.`);
+      renderAll();
+    }
+
+    function markOrderPaid(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      o.paid = true;
+      if (o.status === 'Awaiting Payment' || o.status === 'Auto-Cancelled') o.status = 'New';
+
+      const user = state.users.find(u => u.email.toLowerCase() === o.email.toLowerCase());
+      if (!user) {
+        const pass = 'EST-' + Math.floor(1000 + Math.random() * 9000);
+        state.users.unshift({ id: Date.now(), name: o.customer, email: o.email, ordersCount: 1, origin: '1st Paid Auto-Created', active: true, tempPass: pass });
+        logActivity('System', `Order #${o.id} paid. Auto-created portal account for ${o.customer} (${pass}).`);
+        showToast(`Order #${o.id} paid & portal account created (${pass}).`);
+      } else {
+        user.ordersCount += 1;
+        logActivity('Ruzaini', `Marked Order #${o.id} as Paid for ${o.customer}.`);
+        showToast(`Order #${o.id} marked as Paid.`);
+      }
+      renderAll();
+    }
+
+    function flagOrderIncomplete(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      o.status = 'Incomplete Document';
+      logActivity('Ruzaini', `Flagged Order #${o.id} (${o.customer}) as Incomplete Document.`);
+      showToast(`Order #${o.id} flagged Incomplete Document.`);
+      renderAll();
+    }
+
+    function deleteOrder(orderId) {
+      const idx = state.orders.findIndex(x => x.id === orderId);
+      if (idx === -1) return;
+      const removed = state.orders.splice(idx, 1)[0];
+      logActivity('Ruzaini', `Deleted Order #${removed.id} (${removed.doc}).`);
+      showToast(`Order #${removed.id} deleted.`);
+      renderAll();
+    }
+
+    function sendPaymentLink(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      logActivity('Ruzaini', `Sent FPX payment reminder for Order #${o.id} to ${o.email}.`);
+      showToast(`Payment link sent to ${o.email}.`);
+      renderAll();
+    }
+
+    function restoreOrder(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      o.status = 'Awaiting Payment';
+      o.adjNo = 'Pending Payment';
+      logActivity('Ruzaini', `Restored Order #${o.id} to Awaiting Payment.`);
+      showToast(`Order #${o.id} restored.`);
+      renderAll();
+    }
+
+    function resetTempPassword(userId) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      u.active = true;
+      u.tempPass = 'EST-' + Math.floor(1000 + Math.random() * 9000);
+      logActivity('Ruzaini', `Reset temp password for ${u.name} (${u.tempPass}).`);
+      showToast(`New temp password for ${u.name}: ${u.tempPass}`);
+      renderAll();
+    }
+
+    function saveSettings() {
+      state.settings.serviceFee = document.getElementById('settingServiceFee').value.trim() || '20.00';
+      state.settings.adminName = document.getElementById('settingAdminName').value.trim() || 'Ruzaini';
+      logActivity('Ruzaini', `Saved workspace settings (Service Fee RM ${state.settings.serviceFee}).`);
+      showToast('Settings updated.');
+      renderAll();
+    }
+
+    function openCustomerPortal() {
+      window.open('index-1.html', '_blank');
+    }
+
+    /* ---------------- Modals ---------------- */
+    function openOrderModal(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      state.selectedOrderId = orderId;
+      state.modalStatusValue = o.status;
+      state.modalTab = 'progress';
+
+      document.getElementById('modalOrderBadge').textContent = `#${o.id}`;
+      document.getElementById('modalOrderTitle').textContent = `${o.doc} (RM ${o.total.toFixed(2)})`;
+      document.getElementById('modalOrderSub').textContent = `${o.customer} · ${o.email} · ${o.repeat ? 'Repeat Account' : '1st-Time Customer'}`;
+      document.getElementById('modalAdjInput').value = o.adjNo;
+      document.getElementById('docPreviewName').textContent = o.file;
+      document.getElementById('docBreakdownText').textContent = `Stamp Duty RM ${o.duty.toFixed(2)} + Service Fee RM ${o.fee.toFixed(2)} = RM ${o.total.toFixed(2)}`;
+      document.getElementById('modalNoteInput').value = o.note || '';
+      document.getElementById('modalMarkPaidBtn').style.display = o.paid ? 'none' : 'inline-flex';
+
+      switchModalTab('progress');
+      renderModalSteps(o);
+      renderModalStatusDd();
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function renderModalSteps(o) {
+      let currentIdx = 0;
+      if (o.paid) currentIdx = 2;
+      if (o.status === 'Sent to LHDN') currentIdx = 3;
+      if (o.status === 'Completed') currentIdx = 4;
+      if (o.status === 'Incomplete Document') currentIdx = 5;
+
+      document.getElementById('modalStepsTrack').innerHTML = STATUS_STEPS.map((label, idx) => {
+        const cls = idx < currentIdx ? 'done' : idx === currentIdx ? 'current' : '';
+        return `
+          <div class="step-node ${cls}">
+            <div class="step-num">${idx + 1}</div>
+            <div class="step-lbl">${label}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderModalStatusDd() {
+      renderCustomDropdown('modalStatusDd', ALL_STATUSES.map(s => ({ value: s, label: s })), state.modalStatusValue, val => {
+        state.modalStatusValue = val;
+        renderModalStatusDd();
+      });
+    }
+
+    function switchModalTab(tab) {
+      state.modalTab = tab;
+      document.querySelectorAll('#orderModal .seg-tab[data-tab]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      document.getElementById('tab-progress').style.display = tab === 'progress' ? 'block' : 'none';
+      document.getElementById('tab-document').style.display = tab === 'document' ? 'block' : 'none';
+      document.getElementById('tab-note').style.display = tab === 'note' ? 'block' : 'none';
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('open');
+      state.selectedOrderId = null;
+    }
+
+    function saveOrderModal() {
+      const o = state.orders.find(x => x.id === state.selectedOrderId);
+      if (!o) return;
+      o.status = state.modalStatusValue;
+      o.adjNo = document.getElementById('modalAdjInput').value.trim() || o.adjNo;
+      o.note = document.getElementById('modalNoteInput').value.trim();
+      logActivity('Ruzaini', `Updated Order #${o.id} status to "${o.status}" (${o.adjNo}).`);
+      showToast(`Order #${o.id} saved.`);
+      closeOrderModal();
+      renderAll();
+    }
+
+    function modalMarkPaid() {
+      const id = state.selectedOrderId;
+      closeOrderModal();
+      if (id) markOrderPaid(id);
+    }
+
+    function modalFlagIncomplete() {
+      const id = state.selectedOrderId;
+      closeOrderModal();
+      if (id) flagOrderIncomplete(id);
+    }
+
+    function modalDeleteOrder() {
+      const id = state.selectedOrderId;
+      closeOrderModal();
+      if (id) deleteOrder(id);
+    }
+
+    function openSimulateModal() {
+      renderSimulateDropdowns();
+      document.getElementById('simModal').classList.add('open');
+    }
+
+    function closeSimulateModal() {
+      document.getElementById('simModal').classList.remove('open');
+    }
+
+    function renderSimulateDropdowns() {
+      renderCustomDropdown('simDocDd', [
+        { value: 'Tenancy Agreement (RM 80.00)', label: 'Tenancy Agreement (RM 80.00)' },
+        { value: 'Service Agreement (RM 30.00)', label: 'Service Agreement (RM 30.00)' },
+        { value: 'Loan Agreement (RM 55.00)', label: 'Loan Agreement (RM 55.00)' },
+        { value: 'NDA Agreement (RM 30.00)', label: 'NDA Agreement (RM 30.00)' }
+      ], state.simDocValue, v => {
+        state.simDocValue = v;
+        renderSimulateDropdowns();
+      });
+
+      renderCustomDropdown('simPayDd', [
+        { value: 'paid', label: 'Paid (FPX Verified)' },
+        { value: 'unpaid', label: 'Unpaid (Pending)' }
+      ], state.simPayValue, v => {
+        state.simPayValue = v;
+        renderSimulateDropdowns();
+      });
+
+      renderCustomDropdown('simRepeatDd', [
+        { value: 'first', label: '1st-Time Customer' },
+        { value: 'repeat', label: 'Repeat Account' }
+      ], state.simRepeatValue, v => {
+        state.simRepeatValue = v;
+        renderSimulateDropdowns();
+      });
+    }
+
+    function submitSimulatedOrder() {
+      const name = document.getElementById('simName').value.trim() || 'Guest Customer';
+      const email = document.getElementById('simEmail').value.trim() || 'customer@example.my';
+      const isPaid = state.simPayValue === 'paid';
+      const isRepeat = state.simRepeatValue === 'repeat';
+
+      let doc = 'Tenancy Agreement', duty = 60, fee = Number(state.settings.serviceFee) || 20;
+      if (state.simDocValue.includes('Service')) { doc = 'Service Agreement'; duty = 10; }
+      if (state.simDocValue.includes('Loan')) { doc = 'Loan Agreement'; duty = 35; }
+      if (state.simDocValue.includes('NDA')) { doc = 'NDA Agreement'; duty = 10; }
+
+      const newId = Math.max(895, ...state.orders.map(o => o.id)) + 1;
+      state.orders.unshift({
+        id: newId,
+        customer: name,
+        email,
+        doc,
+        duty,
+        fee,
+        total: duty + fee,
+        paid: isPaid,
+        repeat: isRepeat,
+        status: isPaid ? 'New' : 'Awaiting Payment',
+        adjNo: isPaid ? 'Pending LHDN' : 'Not Issued',
+        file: doc.toLowerCase().replace(/\s+/g, '_') + '.pdf',
+        note: isPaid ? 'Simulated verified order.' : (isRepeat ? '2nd unpaid order kept open.' : '1st-time unpaid (24h rule active).')
+      });
+
+      closeSimulateModal();
+
+      if (isPaid && !state.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        const pass = 'EST-' + Math.floor(1000 + Math.random() * 9000);
+        state.users.unshift({ id: Date.now(), name, email, ordersCount: 1, origin: '1st Paid Auto-Created', active: true, tempPass: pass });
+        logActivity('System', `Simulated Order #${newId} paid. Created account ${name} (${pass}).`);
+        showToast(`Order #${newId} added & account created (${pass}).`);
+      } else {
+        logActivity('System', `Simulated Order #${newId} (${doc}, ${isPaid ? 'Paid' : 'Unpaid'}).`);
+        showToast(`Order #${newId} created.`);
+      }
+      renderAll();
+    }
+
+    /* ---------------- Global Search Dropdown ---------------- */
+    const searchInput = document.getElementById('globalSearchInput');
+    const searchDrop = document.getElementById('globalSearchDropdown');
+
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        searchDrop.classList.remove('open');
+        return;
+      }
+
+      const matchedOrders = state.orders.filter(o =>
+        String(o.id).includes(q) || o.customer.toLowerCase().includes(q) || o.doc.toLowerCase().includes(q) || o.status.toLowerCase().includes(q)
+      ).slice(0, 3);
+
+      const matchedUsers = state.users.filter(u =>
+        u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)
+      ).slice(0, 2);
+
+      const matchedInvoices = state.orders.filter(o =>
+        o.paid && (`inv-2026-${o.id}`.includes(q) || o.adjNo.toLowerCase().includes(q) || o.customer.toLowerCase().includes(q))
+      ).slice(0, 2);
+
+      const matchedRates = state.rates.filter(r =>
+        r.doc.toLowerCase().includes(q) || r.mode.toLowerCase().includes(q)
+      ).slice(0, 2);
+
+      const matchedLogs = state.logs.filter(l =>
+        l.text.toLowerCase().includes(q) || l.actor.toLowerCase().includes(q)
+      ).slice(0, 2);
+
+      let html = '';
+      if (matchedOrders.length) {
+        html += `<div class="sd-group">Orders</div>` + matchedOrders.map(o => `
+          <button class="sd-row" onclick="selectSearchOrder(${o.id})">
+            <div>
+              <div class="sd-title">#${o.id} &middot; ${escapeHtml(o.doc)}</div>
+              <div class="sd-sub">${escapeHtml(o.customer)} &middot; RM ${o.total.toFixed(2)}</div>
+            </div>
+            <span class="badge ${badgeClass(o.status)}">${escapeHtml(o.status)}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedUsers.length) {
+        html += `<div class="sd-group">Active Users</div>` + matchedUsers.map(u => `
+          <button class="sd-row" onclick="selectSearchView('users')">
+            <div>
+              <div class="sd-title">${escapeHtml(u.name)}</div>
+              <div class="sd-sub">${escapeHtml(u.email)}</div>
+            </div>
+            <span class="badge ${u.active ? 'b-green' : 'b-coral'}">${u.active ? 'Active' : 'Reset'}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedInvoices.length) {
+        html += `<div class="sd-group">e-Invoices</div>` + matchedInvoices.map(o => `
+          <button class="sd-row" onclick="selectSearchView('invoices')">
+            <div>
+              <div class="sd-title">INV-2026-${o.id}</div>
+              <div class="sd-sub">${escapeHtml(o.adjNo)} &middot; ${escapeHtml(o.customer)}</div>
+            </div>
+            <span class="badge b-violet">RM ${o.total.toFixed(2)}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedRates.length) {
+        html += `<div class="sd-group">Duty Rates</div>` + matchedRates.map(r => `
+          <button class="sd-row" onclick="selectSearchView('rates')">
+            <div>
+              <div class="sd-title">${escapeHtml(r.doc)}</div>
+              <div class="sd-sub">${escapeHtml(r.mode)}</div>
+            </div>
+            <span class="badge b-green">RM ${(r.duty + r.fee).toFixed(2)}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedLogs.length) {
+        html += `<div class="sd-group">Activity Log</div>` + matchedLogs.map(l => `
+          <button class="sd-row" onclick="selectSearchView('logs')">
+            <div>
+              <div class="sd-title">${escapeHtml(l.actor)} &middot; ${escapeHtml(l.time)}</div>
+              <div class="sd-sub">${escapeHtml(l.text)}</div>
+            </div>
+            <span class="badge b-violet">Log</span>
+          </button>
+        `).join('');
+      }
+
+      if (!html) {
+        html = `<div style="padding:14px;text-align:center;color:var(--ink-2);font-size:12px;">No matching records found.</div>`;
+      }
+
+      searchDrop.innerHTML = html;
+      searchDrop.classList.add('open');
+    }
+
+    function selectSearchOrder(id) {
+      searchDrop.classList.remove('open');
+      openOrderModal(id);
+    }
+
+    function selectSearchView(v) {
+      searchDrop.classList.remove('open');
+      switchView(v);
+    }
+
+    searchInput.addEventListener('input', e => handleGlobalSearch(e.target.value));
+    searchInput.addEventListener('click', e => {
+      e.stopPropagation();
+      if (searchInput.value.trim()) handleGlobalSearch(searchInput.value);
+    });
+    searchDrop.addEventListener('click', e => e.stopPropagation());
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        searchDrop.classList.remove('open');
+        closeOrderModal();
+        closeSimulateModal();
+      }
+    });
+
+    /* ---------------- Boot ---------------- */
+    applyTheme(state.theme);
+    renderAll();
+  </script>
+</body>
+</html>
